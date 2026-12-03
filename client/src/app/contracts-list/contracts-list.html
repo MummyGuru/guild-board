@@ -1,0 +1,43 @@
+<ul class="contracts">
+  @for (contract of contracts(); track contract.id) {
+    <li class="contract-card" [class.is-busy]="busyId() === contract.id">
+      <div class="contract-head">
+        <span class="contract-id">#{{ contract.id }}</span>
+        <h3 class="contract-title">{{ contract.title }}</h3>
+        <span class="badge" [class]="'badge badge-' + statusClass(contract.status)">{{ contract.status }}</span>
+      </div>
+
+      <p class="contract-desc">{{ contract.description }}</p>
+
+      <div class="contract-meta">
+        <span class="difficulty"
+              [title]="'Сложность ' + contract.difficulty + ' из 5'">
+          Сложность: {{ difficultyStars(contract.difficulty) }}
+        </span>
+        <span class="reward">🪙 {{ contract.reward }} монет</span>
+      </div>
+
+      @if (contract.completedAt) {
+        <p class="completed-at">Выполнен: {{ contract.completedAt | date: 'dd.MM.yyyy HH:mm' }}</p>
+      }
+
+      <div class="contract-actions">
+        @if (contract.status === 'доступен') {
+          <button class="btn btn-primary" (click)="do(contract, 'accept')"
+                  [disabled]="busyId() !== null">Принять</button>
+          <button class="btn btn-danger" (click)="do(contract, 'delete')"
+                  [disabled]="busyId() !== null">Удалить</button>
+        } @else if (contract.status === 'выполняется') {
+          <button class="btn btn-success" (click)="do(contract, 'complete')"
+                  [disabled]="busyId() !== null">Завершить</button>
+          <button class="btn btn-ghost" (click)="do(contract, 'cancel')"
+                  [disabled]="busyId() !== null">Отменить</button>
+        } @else {
+          <span class="archived-note">Контракт закрыт и хранится в архиве гильдии.</span>
+        }
+      </div>
+    </li>
+  } @empty {
+    <li class="empty-note">Контрактов нет — опубликуйте первый контракт через форму ниже.</li>
+  }
+</ul>

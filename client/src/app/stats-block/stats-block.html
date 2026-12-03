@@ -1,0 +1,31 @@
+<section class="stats">
+  <h2>Статистика гильдии</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-value">{{ stats().total }}</span>
+      <span class="stat-label">всего контрактов</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value accent-available">{{ stats().byStatus['доступен'] }}</span>
+      <span class="stat-label">доступно</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value accent-active">{{ stats().byStatus['выполняется'] }}</span>
+      <span class="stat-label">выполняется</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value accent-done">{{ stats().byStatus['выполнен'] }}</span>
+      <span class="stat-label">выполнено</span>
+    </div>
+    <div class="stat-card stat-gold">
+      <span class="stat-value">{{ stats().completedReward }}</span>
+      <span class="stat-label">монет заработано гильдией</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value">{{ stats().topContract ? '🪙 ' + stats().topContract!.reward : '—' }}</span>
+      <span class="stat-label">
+        самый дорогой: {{ stats().topContract ? '«' + stats().topContract!.title + '»' : 'нет' }}
+      </span>
+    </div>
+  </div>
+</section>

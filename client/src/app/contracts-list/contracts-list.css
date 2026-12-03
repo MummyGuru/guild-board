@@ -1,0 +1,85 @@
+.contracts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.contract-card {
+  background: var(--panel-dark);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  transition: opacity 0.15s ease;
+}
+
+.contract-card.is-busy {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.contract-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.contract-id {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-family: monospace;
+}
+
+.contract-title {
+  margin: 0;
+  font-size: 17px;
+  flex: 1 1 auto;
+  min-width: 200px;
+}
+
+.contract-desc {
+  margin: 8px 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.contract-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.difficulty {
+  color: #f5c451;
+  letter-spacing: 2px;
+}
+
+.reward {
+  color: #f5c451;
+  font-weight: 600;
+}
+
+.completed-at {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.contract-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.archived-note,
+.empty-note {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-style: italic;
+}

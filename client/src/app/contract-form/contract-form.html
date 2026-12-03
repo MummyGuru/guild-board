@@ -1,0 +1,51 @@
+<section class="form-section">
+  <h2>Добавить контракт</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="contract-form">
+    <div class="form-grid">
+      <label class="field field-wide">
+        <span class="field-label">Название <b class="required">*</b></span>
+        <input type="text" formControlName="title" placeholder="Например: Проверить старую шахту на востоке" />
+        @if (showError('title')) {
+          <span class="field-error">Название не может быть пустым</span>
+        }
+      </label>
+
+      <label class="field field-wide">
+        <span class="field-label">Описание</span>
+        <textarea formControlName="description" rows="2"
+                  placeholder="Что нужно сделать и на что обратить внимание"></textarea>
+        @if (showError('description')) {
+          <span class="field-error">Описание не длиннее 2000 символов</span>
+        }
+      </label>
+
+      <label class="field">
+        <span class="field-label">Сложность (1–5) <b class="required">*</b></span>
+        <select formControlName="difficulty">
+          <option [ngValue]="1">1 — разовая мелочь</option>
+          <option [ngValue]="2">2 — для новичков</option>
+          <option [ngValue]="3">3 — стандартный контракт</option>
+          <option [ngValue]="4">4 — опасное дело</option>
+          <option [ngValue]="5">5 — только для опытных отрядов</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Награда, монет <b class="required">*</b></span>
+        <input type="number" formControlName="reward" min="1" step="1" placeholder="100" />
+        @if (showError('reward')) {
+          <span class="field-error">Награда должна быть положительным числом (не меньше 1)</span>
+        }
+      </label>
+    </div>
+
+    <div class="form-footer">
+      <button class="btn btn-primary" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Отправка…' : 'Опубликовать контракт' }}
+      </button>
+      @if (successText()) {
+        <span class="form-success">{{ successText() }}</span>
+      }
+    </div>
+  </form>
+</section>
